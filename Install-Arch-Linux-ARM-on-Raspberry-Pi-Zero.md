@@ -8,12 +8,12 @@ Instructions largely copied from https://archlinuxarm.org/platforms/armv6/raspbe
 `fdisk /dev/sdX`
 
 2. At the fdisk prompt, delete old partitions and create a new one: 
-1. Type o. This will clear out any partitions on the drive. 
-2. Type p to list partitions. There should be no partitions left. 
-3. Type n, then p for primary, 1 for the first partition on the drive, press ENTER to accept the default first sector, then type +100M for the last sector. 
-4. Type t, then c to set the first partition to type W95 FAT32 (LBA). 
-5. Type n, then p for primary, 2 for the second partition on the drive, and then press ENTER twice to accept the default first and last sector. 
-6. Write the partition table and exit by typing w.
+1. Type `o`. This will clear out any partitions on the drive. 
+2. Type `p` to list partitions. There should be no partitions left. 
+3. Type `n`, then `p` for primary, `1` for the first partition on the drive, press `ENTER `to accept the default first sector, then type `+100M` for the last sector. 
+4. Type `t`, then `c` to set the first partition to type W95 FAT32 (LBA). 
+5. Type `n`, then `p` for primary, `2` for the second partition on the drive, and then press `ENTER ` twice to accept the default first and last sector. 
+6. Write the partition table and exit by typing `w`.
 3. Create and mount the FAT filesystem: 
 
 `mkfs.vfat /dev/sdX1`
