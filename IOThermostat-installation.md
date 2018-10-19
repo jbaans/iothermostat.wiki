@@ -58,18 +58,22 @@ Run
 `sudo chmod +x /etc/letsencrypt/renewal-hooks/deploy/deploylighttpd.sh`
 
 Uncomment 
+
 `include "conf.d/ssl.conf"`
 
  in:
+
 `sudo nano /etc/lighttpd/lighttpd.conf`
 
 
 
 3. Make sure ports 80 (http), 443 (https) and 9001 (mqtt) are accessible from the internet (e.g. forwarded on your router). Make .well-known accessible:
+
 `sudo chown http:http -R /srv/http/.well-known`
 `sudo chmod 755 -R /srv/http/.well-known/`
 
 4. (Re)start and enable services:
+
 `sudo systemctl daemon-reload`
 `sudo systemctl restart ddclient.service certbot.service lighttpd.service mosquitto.service `
 `sudo systemctl enable certbot.service ddclient.service`
