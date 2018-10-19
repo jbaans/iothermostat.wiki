@@ -5,8 +5,11 @@
 2. set user and root passwords (default root password is also iothermostat2018):
 
 `passwd`
+
 `su`
+
 `passwd`
+
 `Ctrl+D`
 
 3. Set your GUI password:
@@ -32,8 +35,11 @@
 1. Change sshd port, edit the number 2222 
 
 `nano /etc/ssh/sshd_config`
+
 `nano /etc/nftables.conf`
+
 `sudo systemctl restart sshd.service nftables.service`
+
 `Ctrl+D`
 
 2. To enable ssl on mqtt and http: 
@@ -44,14 +50,20 @@ Register with a dynamic DNS service. Install certbot:
 If this gives an error concerning python3 pytz, run:
 
 `sudo mv /usr/lib/python3.7/site-packages/pytz /usr/lib/python3.7/site-packages/pytz.delme`
+
 `sudo pacman -Syu certbot`
+
 `sudo rm -rf /usr/lib/python3.7/site-packages/pytz.delme`
+
 
 Then edit domain, username, email and password in:
 
 `sudo nano /etc/ddclient/ddclient.conf`
+
 `sudo nano /etc/letsencrypt/renewal-hooks/deploy/deploylighttpd.sh`
+
 `sudo nano /etc/systemd/system/certbot.service`
+
 `sudo nano /etc/lighttpd/conf.d/ssl.conf`
 
 Uncomment the relevant lines and edit:
@@ -74,16 +86,20 @@ Uncomment
 3. Make sure ports 80 (http), 443 (https) and 9001 (mqtt) are accessible from the internet (e.g. forwarded on your router). Make .well-known accessible:
 
 `sudo chown http:http -R /srv/http/.well-known`
+
 `sudo chmod 755 -R /srv/http/.well-known/`
 
 4. (Re)start and enable services:
 
 `sudo systemctl daemon-reload`
+
 `sudo systemctl restart ddclient.service certbot.service lighttpd.service mosquitto.service `
+
 `sudo systemctl enable certbot.service ddclient.service`
 
 
 5. Secure more by enabling fail2ban. Edit files /etc/fail2ban/jail.d/* to match your LAN at the ignoreip entry and to match the port of your sshd setting (default 2222). Increase maxretry to about 10 (otherwise it will trigger to soon). Then start and enable it at boot:
 
 `sudo systemctl restart fail2ban.service`
+
 `sudo systemctl enable fail2ban.service`
