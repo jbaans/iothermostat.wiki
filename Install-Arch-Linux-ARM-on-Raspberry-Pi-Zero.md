@@ -228,27 +228,3 @@ Add # in front of depends=(‘’) save and exit:
 `makepkg -sirc`
 
 `cd ..`
-
-27. Install mosquitto MQTT with websockets:
-
-`cd /home/iothermostat/builds`
-
-`git clone https://github.com/eclipse/mosquitto.git`
-
-`cd mosquitto`
-
-select 2018 feb 23 version:
-
-`git checkout 4f838e5`
-
-edit config.mk to contain:
-
-`WITH_WEBSOCKETS:=yes`
-`WITH_DOCS:=no`
-
-build mosquitto:
-
-`make binary`
-
-`make install`
-
