@@ -17,6 +17,7 @@
 `sudo ./setMQTTpasswd.sh`
 
 5. Generate dhparams file:
+
 `sudo openssl dhparam -out /etc/lighttpd/certs/dhparams.pem 2048`
 
 6. Reboot:
@@ -26,7 +27,9 @@
 7. Browse to http://x.x.x.x/iothermostat/ and login with user: iothermostat and your GUI password.
 
 **Hardening and making internet accessible:**
+
 1. Change sshd port, edit the number 2222 
+
 `nano /etc/ssh/sshd_config`
 `nano /etc/nftables.conf`
 `sudo systemctl restart sshd.service nftables.service`
