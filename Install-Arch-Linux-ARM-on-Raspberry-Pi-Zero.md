@@ -1,7 +1,12 @@
-Replace sdX in the following instructions with the device name for the SD card as it appears on your computer. 
-Prerequisites:  Raspberry Pi 2,  Raspberry Pi Zero, PC running linux, USB microSD card reader, internet.
 These instructions are for the IOTHERMOSTAT project, but are generic. Simply replace IOTHERMOSTAT with your own name.
 Instructions largely copied from https://archlinuxarm.org/platforms/armv6/raspberry-pi
+
+
+Replace sdX in the following instructions with the device name for the SD card as it appears on your computer. 
+
+
+Prerequisites:  Raspberry Pi 2,  Raspberry Pi Zero, PC running linux, USB microSD card reader, internet.
+
 
 1. Start fdisk to partition the SD card: 
 
