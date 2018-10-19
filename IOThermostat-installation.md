@@ -71,6 +71,7 @@ Uncomment the relevant lines and edit:
 `sudo nano /etc/mosquitto/conf.d/iothermostat.conf`
 
 Run
+
 `sudo chmod +x /etc/letsencrypt/renewal-hooks/deploy/deploylighttpd.sh`
 
 Uncomment 
@@ -93,7 +94,7 @@ Uncomment
 
 `sudo systemctl daemon-reload`
 
-`sudo systemctl restart ddclient.service certbot.service lighttpd.service mosquitto.service `
+`sudo systemctl restart ddclient.service certbot.service lighttpd.service mosquitto.service`
 
 `sudo systemctl enable certbot.service ddclient.service`
 
