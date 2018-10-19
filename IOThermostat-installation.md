@@ -66,16 +66,16 @@ Uncomment
 
 
 3. Make sure ports 80 (http), 443 (https) and 9001 (mqtt) are accessible from the internet (e.g. forwarded on your router). Make .well-known accessible:
-> sudo chown http:http -R /srv/http/.well-known
-> sudo chmod 755 -R /srv/http/.well-known/
+`sudo chown http:http -R /srv/http/.well-known`
+`sudo chmod 755 -R /srv/http/.well-known/`
 
 4. (Re)start and enable services:
-> sudo systemctl daemon-reload
-> sudo systemctl restart ddclient.service certbot.service lighttpd.service mosquitto.service 
-> sudo systemctl enable certbot.service ddclient.service
+`sudo systemctl daemon-reload`
+`sudo systemctl restart ddclient.service certbot.service lighttpd.service mosquitto.service `
+`sudo systemctl enable certbot.service ddclient.service`
 
 
 5. Secure more by enabling fail2ban. Edit files /etc/fail2ban/jail.d/* to match your LAN at the ignoreip entry and to match the port of your sshd setting (default 2222). Increase maxretry to about 10 (otherwise it will trigger to soon). Then start and enable it at boot:
 
-> sudo systemctl restart fail2ban.service
-> sudo systemctl enable fail2ban.service
+`sudo systemctl restart fail2ban.service`
+`sudo systemctl enable fail2ban.service`
