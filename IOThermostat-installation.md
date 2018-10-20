@@ -45,7 +45,7 @@
 `Ctrl+D`
 
 2. To enable ssl on mqtt and http: 
-Register with a dynamic DNS service. Install certbot:
+Register with a dynamic DNS service (for example now-dns.com). Install certbot:
 
 `sudo pacman -Syu certbot`
 
@@ -60,7 +60,9 @@ If this gives an error concerning python3 pytz, run:
 
 Then edit domain, username, email and password in:
 
-`sudo nano /etc/ddclient/ddclient.conf`
+`sudo nano /etc/ddclient/ddclient.conf` 
+
+(see https://sourceforge.net/p/ddclient/wiki/protocols/ for dns specific configurations)
 
 `sudo nano /etc/letsencrypt/renewal-hooks/deploy/deploylighttpd.sh`
 
