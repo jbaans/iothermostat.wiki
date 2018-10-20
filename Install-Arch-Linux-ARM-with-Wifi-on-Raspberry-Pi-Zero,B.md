@@ -47,9 +47,9 @@ Prerequisites:  Raspberry Pi 2,  Raspberry Pi Zero, PC running linux, USB microS
 
 `mv root/boot/* boot`
 
-7. Copy cmdline.txt and config.txt from config_files to boot.
-8. Copy waveshare35a-overlay.dtb to boot/overlays
-9. Copy reconnnect.sh to root
+7. Download config_files from the repository and copy cmdline.txt and config.txt from config_files/boot to boot.
+8. Copy config_files/LCD-show/waveshare35a-overlay.dtb to boot/overlays
+9. (removed)
 10. Unmount the two partitions: 
 
 `umount boot root`
@@ -116,7 +116,7 @@ Prerequisites:  Raspberry Pi 2,  Raspberry Pi Zero, PC running linux, USB microS
 
 17. Install rtl8188eu dkms driver from AUR:
 
-`sudo pacman -Syu git base-devel linux-headers`
+`sudo pacman -Syu git base-devel linux-headers wget pacman-contrib`
 
 `sudo echo “blacklist r8188eu” > /etc/modprobe.d/nokernelwifi.conf`
 
@@ -129,6 +129,8 @@ Prerequisites:  Raspberry Pi 2,  Raspberry Pi Zero, PC running linux, USB microS
 `cd 8188eu-dkms`
 
 `makepkg -sirc`
+
+(this will take long)
 
 18. Setup NetworkManager
 
@@ -166,16 +168,19 @@ Prerequisites:  Raspberry Pi 2,  Raspberry Pi Zero, PC running linux, USB microS
 
 `ssh iothermostat@10.42.0.1`
 
-21. Configure network for user
+21. Configure network for user, copy config_files/home/connectWifi.sh to /home/iothermostat and run:
+
+`chmod +x connectWifi.sh`
 
 `sudo ./connectWifi.sh YOURSSID`
 
-22. Connect to YOURSSID, find the ip of iothermostat (see display) and ssh to iothermostat@x.x.x.x
+22. Disconnect from the hotspot, connect to YOURSSID, find the ip of iothermostat (see display) and ssh to iothermostat@x.x.x.x
+
 23. Installation
 
 `su`
 
-`pacman -Syu pwgen rng-tools i2c-tools lm_sensors wget pacman-contrib`
+`pacman -Syu pwgen rng-tools i2c-tools lm_sensors`
 
 `echo RNGD_OPTS="-o /dev/random -r /dev/hwrng” > /etc/conf.d/rngd`
 
