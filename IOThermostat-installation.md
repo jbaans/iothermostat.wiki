@@ -22,6 +22,8 @@
 
 5. Generate dhparams file:
 
+`sudo mkdir /etc/lighttpd/certs`
+
 `sudo openssl dhparam -out /etc/lighttpd/certs/dhparams.pem 2048`
 
 6. Reboot:
