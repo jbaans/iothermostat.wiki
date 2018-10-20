@@ -59,6 +59,7 @@ If this gives an error concerning python3 pytz, run:
 
 
 Then edit domain, username, email and password in:
+
 (see https://sourceforge.net/p/ddclient/wiki/protocols/ for dns specific ddclient configurations)
 
 `sudo nano /etc/ddclient/ddclient.conf` 
