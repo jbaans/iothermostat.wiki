@@ -48,7 +48,7 @@ Prerequisites:  Raspberry Pi 2,  Raspberry Pi Zero, PC running linux, USB microS
 `mv root/boot/* boot`
 
 7. Download config_files from the repository and copy cmdline.txt and config.txt from config_files/boot to boot.
-8. Copy config_files/LCD-show/waveshare35a-overlay.dtb to boot/overlays
+8. (removed)
 9. (removed)
 10. Unmount the two partitions: 
 
