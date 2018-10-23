@@ -1,10 +1,9 @@
 The instructions below describe how to install and configure the software IOThermostat relies on.
 
 1. Install these packages:
-<pre>sudo pacman -Syu python python-pip lighttpd fcgi php php-cgi midori xorg-server xorg-xinit xf86-video-fbdev xterm ttf-dejavu xf86-video-fbturbo xorg-xauth blackbox ddclient php-sqlite libwebsockets xinput_calibrator nftables fail2ban</pre>
+<pre>sudo pacman -Syu python python-pip lighttpd fcgi php php-cgi midori xorg-server xorg-xinit xf86-video-fbdev xterm ttf-dejavu xf86-video-fbturbo xorg-xauth blackbox ddclient php-sqlite libwebsockets xinput_calibrator nftables fail2ban mosquitto</pre>
 
-2. Reconfigure libraries (for libwebsockets):
-<pre>sudo ldconfig</pre>
+2. (removed)
 
 3. Install these packages with python/pip:
 <pre>python -m pip install paho-mqtt apscheduler sqlalchemy</pre>
@@ -31,32 +30,12 @@ Copy the LCD screen overlay to boot
 <pre> sudo cp LCD-show/waveshare35a-overlay.dtb /boot/overlays </pre>
 
 
-6. Install mosquitto MQTT with websockets:
-
-**NOTE: MOSQUITTO > 1.5.2 from repo should have libwebsockets enabled by default. Install this instead of below instructions by issuing** sudo pacman -Syu mosquitto
+6. Make folder for mosquitto database:
 
 <pre>
-cd /home/iothermostat/builds 
-git clone https://github.com/eclipse/mosquitto.git
-cd mosquitto
-</pre>
-select 2018 feb 23 version:
-<pre>
-git checkout 4f838e5
-</pre>
-
-edit config.mk to contain:
-<pre>
-WITH_WEBSOCKETS:=yes
-WITH_DOCS:=no
-</pre>
-
-build and install:
-<pre>make binary
-sudo make install
-sudo useradd -r -s /bin/false mosquitto
 sudo mkdir /var/lib/mosquitto
-chown mosquitto:mosquitto /var/lib/mosquitto</pre>
+chown mosquitto:mosquitto /var/lib/mosquitto
+</pre>
 
 6. Setup BM280 T/H/P sensor:
 
