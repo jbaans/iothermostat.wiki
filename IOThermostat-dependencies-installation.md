@@ -32,6 +32,8 @@ Copy the LCD screen overlay to boot
 
 
 6. Install mosquitto MQTT with websockets:
+**NOTE: MOSQUITTO > 1.5.2 from repo should have libwebsockets enabled by default. Install this instead of below instructions by issuing** <pre>sudo pacman -Syu mosquitto</pre>
+
 <pre>
 cd /home/iothermostat/builds 
 git clone https://github.com/eclipse/mosquitto.git
