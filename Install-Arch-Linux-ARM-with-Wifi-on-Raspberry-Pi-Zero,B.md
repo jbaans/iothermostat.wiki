@@ -5,7 +5,7 @@ Instructions largely copied from https://archlinuxarm.org/platforms/armv6/raspbe
 Replace sdX in the following instructions with the device name for the SD card as it appears on your computer. 
 
 
-Prerequisites:  Raspberry Pi 2,  Raspberry Pi Zero, PC running linux, USB microSD card reader, internet.
+Prerequisites:  Raspberry Pi B,  Raspberry Pi Zero, PC running linux, USB microSD card reader, internet.
 
 
 1. Start fdisk to partition the SD card: 
@@ -38,6 +38,8 @@ Prerequisites:  Raspberry Pi 2,  Raspberry Pi Zero, PC running linux, USB microS
 5. Download and extract the root filesystem (as root, not via sudo): 
 
 `wget http://os.archlinuxarm.org/os/ArchLinuxARM-rpi-latest.tar.gz`
+
+Note: see https://archlinuxarm.org/platforms/ if you're not using the Pi Zero or Pi 1.
 
 `bsdtar -xpf ArchLinuxARM-rpi-latest.tar.gz -C root`
 
