@@ -56,7 +56,7 @@ Note: see https://archlinuxarm.org/platforms/ if you're not using the Pi Zero or
 
 `umount boot root`
 
-11. Insert the SD card into a Raspberry Pi 2, connect ethernet, and power up.
+11. Insert the SD card into a Raspberry Pi 1, connect ethernet, and power up.
 12. Use the serial console or SSH to the IP address given to the board by your router. 
 1. Login as the default user alarm with the password alarm. 
 2. The default root password is root.
@@ -116,7 +116,7 @@ Note: see https://archlinuxarm.org/platforms/ if you're not using the Pi Zero or
 
 `sudo userdel alarm`
 
-17. Install rtl8188eu dkms driver from AUR:
+17. Install rtl8188eu dkms driver from AUR (required for Zero not W):
 
 `sudo pacman -Syu git base-devel linux-headers wget pacman-contrib`
 
