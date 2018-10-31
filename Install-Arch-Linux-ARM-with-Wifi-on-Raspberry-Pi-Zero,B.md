@@ -152,7 +152,7 @@ Note: see https://archlinuxarm.org/platforms/ if you're not using the Pi Zero or
 
 `systemctl enable NetworkManager.service`
 
-19. Plug in the USB Wifi dongle. Create the fallback hotspot:
+19. Plug in the USB Wifi dongle if applicable. Create the fallback hotspot:
 
 `nmcli -s dev wifi hotspot con-name IOTHERMOSTAT ssid IOTHERMOSTAT password iothermostat0`
 
@@ -166,7 +166,7 @@ Note: see https://archlinuxarm.org/platforms/ if you're not using the Pi Zero or
 
 `shutdown now`
 
-20. Plug memory card + wifi dongle into hestia pi touch. Boot. Connect to IOTHERMOSTAT hotspot with password iothermostat0. Ssh into server ip (password: iothermostat2018):
+20. Plug memory card + wifi dongle (if applicable) into hestia pi touch. Boot. Connect to IOTHERMOSTAT hotspot with password iothermostat0. Ssh into server ip (password: iothermostat2018):
 
 `ssh iothermostat@10.42.0.1`
 
