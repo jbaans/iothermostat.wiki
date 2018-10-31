@@ -116,7 +116,7 @@ Note: see https://archlinuxarm.org/platforms/ if you're not using the Pi Zero or
 
 `sudo userdel alarm`
 
-17. Install rtl8188eu dkms driver from AUR (required for Zero not W):
+17. Install rtl8188eu dkms driver from AUR (required for HestiaPi+Wifi dongle systems):
 
 `sudo pacman -Syu git base-devel linux-headers wget pacman-contrib`
 
