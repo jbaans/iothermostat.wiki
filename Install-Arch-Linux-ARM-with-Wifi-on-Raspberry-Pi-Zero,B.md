@@ -1,4 +1,4 @@
-These instructions are for the IOTHERMOSTAT project, but are generic. Simply replace IOTHERMOSTAT with your own name.
+These instructions are for the IOTHERMOSTAT project, but are generic (replace IOTHERMOSTAT with your own name if not setting up IOThermostat).
 Instructions largely copied from https://archlinuxarm.org/platforms/armv6/raspberry-pi
 
 
