@@ -5,7 +5,7 @@ Instructions largely copied from https://archlinuxarm.org/platforms/armv6/raspbe
 Replace sdX in the following instructions with the device name for the SD card as it appears on your computer. 
 
 
-Prerequisites:  Raspberry Pi B,  Raspberry Pi Zero, PC running linux, USB microSD card reader, internet.
+Prerequisites:  Raspberry Pi Zero or Zero W, Raspberry Pi 1 A or B with screen, keyboard and ethernet connected, PC running linux, USB microSD card reader, internet.
 
 
 1. Start fdisk to partition the SD card: 
@@ -49,17 +49,19 @@ Note: see https://archlinuxarm.org/platforms/ if you're not using the Pi Zero or
 
 `mv root/boot/* boot`
 
-7. Download config_files from the repository and copy cmdline.txt and config.txt from config_files/boot to boot.
+7. Download config_files from the repository to and copy cmdline.txt and config.txt from config_files/boot to boot.
 8. (removed)
 9. (removed)
 10. Unmount the two partitions: 
 
 `umount boot root`
 
-11. Insert the SD card into a Raspberry Pi 1, connect ethernet, and power up.
+11. Insert the SD card into the Raspberry Pi A/B, connect ethernet, and power up.
+
 12. Use the serial console or SSH to the IP address given to the board by your router. 
-1. Login as the default user alarm with the password alarm. 
-2. The default root password is root.
+Login as the default user alarm with the password alarm. 
+The default root password is root.
+
 13. Configure mirrors:
 
 `nano /etc/pacman.d/mirrorlist`
@@ -112,11 +114,11 @@ Note: see https://archlinuxarm.org/platforms/ if you're not using the Pi Zero or
 
 `reboot now`
 
-(reconnect with ssh user iothermostat)
+(reconnect with serial console or ssh, user iothermostat)
 
 `sudo userdel alarm`
 
-17. Install rtl8188eu dkms driver from AUR (required for HestiaPi+Wifi dongle systems):
+17. (Only when using RTL 8188 Wifi dongle) Install rtl8188eu dkms driver from AUR:
 
 `sudo pacman -Syu git base-devel linux-headers wget pacman-contrib`
 
@@ -152,21 +154,28 @@ Note: see https://archlinuxarm.org/platforms/ if you're not using the Pi Zero or
 
 `systemctl enable NetworkManager.service`
 
-19. Plug in the USB Wifi dongle if applicable. Create the fallback hotspot:
+19. Plug in the USB Wifi dongle if applicable. Setup the fallback hotspot:
 
-`nmcli -s dev wifi hotspot con-name IOTHERMOSTAT ssid IOTHERMOSTAT password iothermostat0`
+`cd /home/iothermostat/`
 
-'(Ctrl+C)`
+`wget https://github.com/jbaans/iothermostat/blob/master/configuration_files/home/setupFallbackWifi.sh`
 
-`nmcli connection mod IOTHERMOSTAT wifi.hidden no`
+`chmod +x setupFallbackWifi.sh`
 
-`nmcli connection mod IOTHERMOSTAT connection.autoconnect yes`
 
-`nmcli connection mod IOTHERMOSTAT connection.autoconnect-priority -10`
+`cd /etc/systemd/system/`
+
+`wget https://github.com/jbaans/iothermostat/blob/master/configuration_files/etc/systemd/system/setupFallbackWifi.service`
+
+`systemctl enable setupFallbackWifi.service`
+
+
+Power off the Raspberry Pi A/B:
 
 `shutdown now`
 
-20. Plug memory card + wifi dongle (if applicable) into hestia pi touch. Boot. Connect to IOTHERMOSTAT hotspot with password iothermostat0. Ssh into server ip (password: iothermostat2018):
+
+20. Plug memory card (+ wifi dongle if applicable) into hestia pi touch. Boot. Connect to IOTHERMOSTAT hotspot with password iothermostat0. Ssh into server ip (password: iothermostat2018):
 
 `ssh iothermostat@10.42.0.1`
 
