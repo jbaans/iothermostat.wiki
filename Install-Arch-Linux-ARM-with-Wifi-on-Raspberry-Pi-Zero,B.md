@@ -53,10 +53,25 @@ Note: see https://archlinuxarm.org/platforms/ if you're not using the Pi Zero or
 
 `mv root/boot/* boot`
 
-7. Download config_files from the repository to and copy cmdline.txt and config.txt from config_files/boot to boot.
-8. (removed)
+7. Download iothermostat files
+
+`mkdir root/home/iothermostat`
+
+`cd root/home/iothermostat/`
+
+`wget https://github.com/jbaans/iothermostat/archive/master.zip`
+
+`unzip master.zip`
+
+8. Copy cmdline.txt and config.txt from config_files/boot to boot:
+
+`cp --backup iothermostat-master/configuration_files/boot/* ../../../boot/
+
 9. (removed)
+
 10. Unmount the two partitions: 
+
+`cd ~`
 
 `umount boot root`
 
