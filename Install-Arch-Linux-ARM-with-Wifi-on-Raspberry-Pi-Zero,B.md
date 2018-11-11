@@ -39,6 +39,10 @@ Prerequisites:  Raspberry Pi Zero or Zero W, Raspberry Pi 1 A or B with screen, 
 
 `wget http://os.archlinuxarm.org/os/ArchLinuxARM-rpi-latest.tar.gz`
 
+`wget http://os.archlinuxarm.org/os/ArchLinuxARM-rpi-latest.tar.gz.md5`
+
+`md5sum -c ArchLinuxARM-rpi-latest.tar.gz.md5`
+
 Note: see https://archlinuxarm.org/platforms/ if you're not using the Pi Zero or Pi 1.
 
 `bsdtar -xpf ArchLinuxARM-rpi-latest.tar.gz -C root`
