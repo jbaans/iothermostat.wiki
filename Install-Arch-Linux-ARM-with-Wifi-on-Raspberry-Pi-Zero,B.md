@@ -5,7 +5,9 @@ Instructions largely copied from https://archlinuxarm.org/platforms/armv6/raspbe
 Replace sdX in the following instructions with the device name for the SD card as it appears on your computer. 
 
 
-Prerequisites:  Raspberry Pi Zero or Zero W, Raspberry Pi 1 A or B with screen, keyboard and ethernet connected, PC running linux, USB microSD card reader, internet.
+Prerequisites:  Raspberry Pi Zero or Zero W, Raspberry Pi 1 A or B with ethernet connected, PC running linux, microSD card reader or microSD-SD converter, internet. 
+
+Note: The Raspberry Pi 1 is needed to set up wifi.
 
 
 1. Start fdisk to partition the SD card: 
@@ -55,9 +57,9 @@ Note: see https://archlinuxarm.org/platforms/ if you're not using the Pi Zero or
 
 7. Download iothermostat files
 
-`mkdir root/home/iothermostat`
+`mkdir root/tmp/iothermostat`
 
-`cd root/home/iothermostat/`
+`cd root/tmp/iothermostat/`
 
 `wget https://github.com/jbaans/iothermostat/archive/master.zip`
 
@@ -82,6 +84,8 @@ Login as the default user alarm with the password alarm.
 The default root password is root.
 
 13. Configure mirrors:
+
+`su`
 
 `nano /etc/pacman.d/mirrorlist`
 
@@ -115,7 +119,7 @@ The default root password is root.
 
 `pacman-key --refresh-keys`
 
-`pacman -Syu sudo`
+`pacman -Syu git base-devel linux-headers wget pacman-contrib unzip networkmanager dnsmasq`
 
 16. Setup iothermostat user
 
@@ -137,15 +141,17 @@ The default root password is root.
 
 (reconnect with serial console or ssh, user iothermostat)
 
+`mkdir builds`
+
 `sudo userdel alarm`
+
+`wget https://github.com/jbaans/iothermostat/archive/master.zip`
+
+`unzip master.zip`
 
 17. (Only when using RTL 8188 Wifi dongle) Install rtl8188eu dkms driver from AUR:
 
-`sudo pacman -Syu git base-devel linux-headers wget pacman-contrib`
-
 `sudo echo “blacklist r8188eu” > /etc/modprobe.d/nokernelwifi.conf`
-
-`mkdir builds`
 
 `cd builds`
 
@@ -159,42 +165,35 @@ The default root password is root.
 
 18. Setup NetworkManager
 
-`su`
+`sudo hostnamectl set-hostname iothermostat`
 
-`pacman -Syu networkmanager dnsmasq`
+`sudo echo "dhcp-range=10.0.0.1,10.0.0.2,12h" >> /etc/dnsmasq.conf`
 
-`hostnamectl set-hostname iothermostat`
+`sudo systemctl stop systemd-networkd.service`
 
-`echo "dhcp-range=10.0.0.1,10.0.0.2,12h" >> /etc/dnsmasq.conf`
+`sudo systemctl disable systemd-networkd.service`
 
-`systemctl stop systemd-networkd.service`
+`sudo systemctl start NetworkManager.service`
 
-`systemctl disable systemd-networkd.service`
+`sudo systemctl enable NetworkManager.service`
 
-`systemctl start NetworkManager.service`
-
-`systemctl enable NetworkManager.service`
-
-19. Plug in the USB Wifi dongle if applicable. Setup the fallback hotspot:
+19. Setup the fallback hotspot:
 
 `cd /home/iothermostat/`
 
-`wget https://github.com/jbaans/iothermostat/blob/master/configuration_files/home/setupFallbackWifi.sh`
+`wget https://raw.githubusercontent.com/jbaans/iothermostat/master/configuration_files/home/setupFallbackWifi.sh`
 
 `chmod +x setupFallbackWifi.sh`
 
-
 `cd /etc/systemd/system/`
 
-`wget https://github.com/jbaans/iothermostat/blob/master/configuration_files/etc/systemd/system/setupFallbackWifi.service`
+`sudo wget https://raw.githubusercontent.com/jbaans/iothermostat/master/configuration_files/etc/systemd/system/setupFallbackWifi.service`
 
-`systemctl enable setupFallbackWifi.service`
-
+`sudo systemctl enable setupFallbackWifi.service`
 
 Power off the Raspberry Pi A/B:
 
 `shutdown now`
-
 
 20. Plug memory card (+ wifi dongle if applicable) into hestia pi touch. Boot. Connect to IOTHERMOSTAT hotspot with password iothermostat0. Ssh into server ip (password: iothermostat2018):
 
