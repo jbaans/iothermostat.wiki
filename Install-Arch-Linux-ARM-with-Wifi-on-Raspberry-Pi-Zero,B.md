@@ -213,13 +213,13 @@ Power off the Raspberry Pi A/B:
 
 `pacman -Syu pwgen rng-tools i2c-tools lm_sensors`
 
-`echo RNGD_OPTS="-o /dev/random -r /dev/hwrng” > /etc/conf.d/rngd`
+`echo RNGD_OPTS="-o /dev/random -r /dev/hwrng" > /etc/conf.d/rngd`
 
 `systemctl stop haveged.service`
 
 `systemctl disable haveged.service`
 
-`systemctl start rngd.service `
+`systemctl start rngd.service`
 
 `systemctl enable rngd.service`
 
