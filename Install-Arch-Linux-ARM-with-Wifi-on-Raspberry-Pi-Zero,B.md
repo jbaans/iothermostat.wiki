@@ -65,7 +65,7 @@ Note: see https://archlinuxarm.org/platforms/ if you're not using the Pi Zero or
 
 8. Copy cmdline.txt and config.txt from config_files/boot to boot:
 
-`cp --backup iothermostat-master/configuration_files/boot/* ../../../boot/
+`cp --backup iothermostat-master/configuration_files/boot/* ../../../boot/`
 
 9. (removed)
 
@@ -103,13 +103,15 @@ The default root password is root.
 
 `pacman -Scc && rm /var/lib/pacman/sync/* && rm -rf /etc/pacman.d/gnupg`
 
-`pacman-key --init`
+(Enter Y twice)
 
-`pacman -S archlinux-keyring`
+`pacman-key --init`
 
 `pacman -Sy`
 
 `pacman-key --populate archlinuxarm`
+
+`pacman -S archlinux-keyring`
 
 `pacman-key --refresh-keys`
 
