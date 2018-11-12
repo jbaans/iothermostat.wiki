@@ -195,7 +195,7 @@ Power off the Raspberry Pi A/B:
 
 `shutdown now`
 
-20. Plug memory card (+ wifi dongle if applicable) into hestia pi touch. Boot. Connect to IOTHERMOSTAT hotspot with password iothermostat0. Ssh into server ip (password: iothermostat2018):
+20. Plug memory card (+ wifi dongle if applicable) into hestia pi touch. Power up and wait 3 minutes. Connect to IOTHERMOSTAT hotspot with password iothermostat0. Ssh into server ip (password: iothermostat2018):
 
 `ssh iothermostat@10.42.0.1`
 
@@ -237,7 +237,7 @@ Enable i2c:
 
 `git clone https://aur.archlinux.org/fake-hwclock-git.git`
 
-`cd fake-hwclock`
+`cd fake-hwclock-git`
 
 Add # in front of depends=(‘’) save and exit:
 `nano PKGBUILD`
@@ -252,20 +252,8 @@ Add # in front of depends=(‘’) save and exit:
 
 25. Clean up:
 
-`sudo journalctl --flush –rotate`
+`sudo journalctl --flush --rotate`
 
-`sudo journalctl –vacuum-time=1seconds`
+`sudo journalctl --vacuum-time=1seconds`
 
 `sudo reboot now`
-
-26. Install python-raspberry-gpio:
-
-`cd /home/iothermostat/builds `
-
-`git clone https://aur.archlinux.org/python-raspberry-gpio.git`
-
-`cd python-raspberry-gpio `
-
-`makepkg -sirc`
-
-`cd ..`
