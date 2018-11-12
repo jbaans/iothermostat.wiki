@@ -3,26 +3,46 @@ The instructions below describe how to install and configure the software IOTher
 1. Install these packages:
 <pre>sudo pacman -Syu python python-pip lighttpd fcgi php php-cgi midori xorg-server xorg-xinit xf86-video-fbdev xterm ttf-dejavu xf86-video-fbturbo xorg-xauth blackbox ddclient php-sqlite libwebsockets xinput_calibrator nftables fail2ban mosquitto</pre>
 
-2. (removed)
+2. Install python-raspberry-gpio:
+
+`cd /home/iothermostat/builds `
+
+`git clone https://aur.archlinux.org/python-raspberry-gpio.git`
+
+`cd python-raspberry-gpio `
+
+`makepkg -sirc`
+
+`cd ..`
 
 3. Install these packages with python/pip:
-<pre>python -m pip install paho-mqtt apscheduler sqlalchemy</pre>
+<pre>sudo python -m pip install paho-mqtt apscheduler sqlalchemy</pre>
 
-4. Copy configuration files in:
+4. Install files from IOThermostat repository:
 
-download and copy iothermostat/* to /home/iothermostat/iothermostat/
- 
-download and copy webinterface/* to /srv/http/iothermostat/
- 
-download and copy configuration_files to /home/iothermostat/
+`cd /home/iothermostat/builds `
 
-Copy (with backup enabled) config files and scripts to their locations:
+`git clone https://github.com/jbaans/iothermostat.git`
 
-<pre> cd /home/iothermostat/configuration_files
-chmod +x *.sh
-sudo ./deployetc.sh
-./deployhome.sh 
-sudo systemctl daemon-reload
+`chmod +x deployIOThermostat.sh`
+
+`./deployIOThermostat.sh`
+
+`cd configuration_files`
+
+`chmod +x *.sh`
+
+`sudo ./deployetc.sh`
+
+`./deployhome.sh 
+
+`sudo systemctl daemon-reload`
+
+Setup Waveshare display:
+
+<pre>
+sudo cp --backup LCD-show/usr/share/X11/xorg.conf.d/99-fbturbo.conf /usr/share/X11/xorg.conf.d/
+sudo chmod 644 /usr/share/X11/xorg.conf.d/99-fbturbo.conf
 </pre>
 
 Copy the LCD screen overlay to boot
@@ -34,24 +54,16 @@ Copy the LCD screen overlay to boot
 
 <pre>
 sudo mkdir /var/lib/mosquitto
-chown mosquitto:mosquitto /var/lib/mosquitto
+sudo chown mosquitto:mosquitto /var/lib/mosquitto
 </pre>
 
-6. Setup BM280 T/H/P sensor:
+7. Setup BM280 T/H/P sensor:
 
 <pre>
 cd /home/iothermostat/builds 
 git clone https://github.com/cmur2/python-bme280.git
 cd python-bme280/
 sudo python setup.py install
-</pre>
-
-7. Setup Waveshare display:
-
-<pre>
-su
-cp --backup configuration_files/LCD-show/usr/share/X11/xorg.conf.d/99-fbturbo.conf /usr/share/X11/xorg.conf.d/
-chmod 644 /usr/share/X11/xorg.conf.d/99-fbturbo.conf
 </pre>
 
 8. Block caching in midori:
