@@ -2,7 +2,7 @@
 
 1. SSH into the iothermostat machine
 
-2. set user and root passwords (default root password is also iothermostat2018):
+2. set user and root passwords (both by default iothermostat2018):
 
 `passwd`
 
