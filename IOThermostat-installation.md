@@ -1,6 +1,17 @@
 **Installation:**
 
-1. SSH into the iothermostat machine
+1. Power up, connect to IOTHERMOSTAT hotspot after about 3 minutes and SSH into the iothermostat machine:
+
+<pre>
+ssh iothermostat@10.42.0.1
+</pre>
+
+Setup regular Wifi:
+<pre>
+sudo ./connectWifi.sh YOURSSID
+</pre>
+
+Reconnect on ssh via regular Wifi.
 
 2. set user and root passwords (both by default iothermostat2018):
 
@@ -34,15 +45,20 @@
 
 **Hardening and making internet accessible:**
 
-1. Change sshd port, edit the number 22 (in future use this port for ssh) 
+1. Change sshd port, edit the number 22 in (both same number): 
 
-`nano /etc/ssh/sshd_config`
+<pre>
+sudo nano /etc/ssh/sshd_config
+sudo nano /etc/nftables.conf
+sudo systemctl restart sshd.service nftables.service
+Ctrl+D
+</pre>
 
-`nano /etc/nftables.conf`
+Reconnect but use your port, for example:
 
-`sudo systemctl restart sshd.service nftables.service`
-
-`Ctrl+D`
+<pre>
+ssh iothermostat@192.168.0.1 -p 2222
+</pre>
 
 2. To enable ssl on mqtt and http: 
 Register with a dynamic DNS service (for example now-dns.com). Install certbot:
@@ -80,7 +96,7 @@ Run
 
 Uncomment 
 
-`include "conf.d/ssl.conf"`
+`include "conf.d/encryption.conf"`
 
  in:
 
@@ -90,9 +106,11 @@ Uncomment
 
 3. Make sure ports 80 (http), 443 (https) and 9001 (mqtt) are accessible from the internet (e.g. forwarded on your router). Make .well-known accessible:
 
-`sudo chown http:http -R /srv/http/.well-known`
-
-`sudo chmod 755 -R /srv/http/.well-known/`
+<pre>
+mkdir /srv/http/.well-known
+sudo chown http:http -R /srv/http/.well-known
+sudo chmod 755 -R /srv/http/.well-known/
+</pre>
 
 4. (Re)start and enable services:
 
