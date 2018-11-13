@@ -73,14 +73,23 @@ chmod -R -w /home/iothermostat/.cache/midori
 </pre>
 
 9. Start X remotely for calibration:
+Enable the calibrator, remove # in front of `exec xinput_calibrator; exit 1` in .xinitrc:
 <pre>
 cd /home/iothermostat
+nano .xinitrc
+</pre>
+Start the calibrator (and touch the markers):
+<pre>
 xinit -- :1
 </pre>
 
-10. Copy-paste the output of the previous step to /etc/X11/xorg.conf.d/99-calibration.conf and to fix swapped x and y, add:
+10. Copy-paste (replace) the output of the previous step to /etc/X11/xorg.conf.d/99-calibration.conf and to fix swapped x and y, add:
 <pre>
 Option "TransformationMatrix"  "0 -1 1 1 0 0 0 0 1”
+</pre>
+
+<pre>
+sudo nano /etc/X11/xorg.conf.d/99-calibration.conf
 </pre>
 
 example Section:
@@ -104,8 +113,9 @@ EndSection
 #exec xinput_calibrator
 </pre>
 
-12. Start the services required for IOThermostat:
+12. Set GUI password and start the services required for IOThermostat:
 <pre>
+sudo ./setGUIpasswd.sh
 sudo systemctl daemon-reload
 sudo systemctl restart nftables.service lighttpd.service fstrim.timer mosquitto.service getty@tty1.service iothermostat.service
 </pre>
