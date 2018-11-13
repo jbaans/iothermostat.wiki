@@ -34,7 +34,7 @@
 
 **Hardening and making internet accessible:**
 
-1. Change sshd port, edit the number 2222 
+1. Change sshd port, edit the number 22 (in future use this port for ssh) 
 
 `nano /etc/ssh/sshd_config`
 
