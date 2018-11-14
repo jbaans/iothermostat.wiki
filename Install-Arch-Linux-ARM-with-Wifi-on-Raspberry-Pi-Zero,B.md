@@ -151,7 +151,7 @@ The default root password is root.
 
 17. (Only when using RTL 8188 Wifi dongle) Install rtl8188eu dkms driver from AUR:
 
-`sudo echo “blacklist r8188eu” > /etc/modprobe.d/nokernelwifi.conf`
+`sudo echo "blacklist r8188eu" > /etc/modprobe.d/nokernelwifi.conf`
 
 `cd builds`
 
