@@ -69,9 +69,17 @@ If this gives an error concerning python3 pytz, run:
 
 `sudo mv /usr/lib/python3.7/site-packages/pytz /usr/lib/python3.7/site-packages/pytz.delme`
 
+and
+
 `sudo pacman -Syu certbot`
 
+and
+
 `sudo rm -rf /usr/lib/python3.7/site-packages/pytz.delme`
+
+and
+
+`sudo pip install --ignore-installed -U pytz`
 
 
 Then edit domain, username, email and password in:
@@ -84,25 +92,9 @@ Then edit domain, username, email and password in:
 
 `sudo nano /etc/systemd/system/certbot.service`
 
-`sudo nano /etc/lighttpd/conf.d/ssl.conf`
-
-Uncomment the relevant lines and edit:
-
-`sudo nano /etc/mosquitto/conf.d/iothermostat.conf`
-
 Run
 
 `sudo chmod +x /etc/letsencrypt/renewal-hooks/deploy/deploylighttpd.sh`
-
-Uncomment 
-
-`include "conf.d/encryption.conf"`
-
- in:
-
-`sudo nano /etc/lighttpd/lighttpd.conf`
-
-
 
 3. Make sure ports 80 (http), 443 (https) and 9001 (mqtt) are accessible from the internet (e.g. forwarded on your router). Make .well-known accessible:
 
@@ -116,7 +108,27 @@ sudo chmod 755 -R /srv/http/.well-known/
 
 `sudo systemctl daemon-reload`
 
-`sudo systemctl restart ddclient.service certbot.service lighttpd.service mosquitto.service`
+`sudo systemctl restart ddclient.service lighttpd.service certbot.service`
+
+If certbot.service succeeded, uncomment 
+
+`include "conf.d/encryption.conf"`
+
+ in:
+
+`sudo nano /etc/lighttpd/lighttpd.conf`
+
+Edit domain in:
+
+`sudo nano /etc/lighttpd/conf.d/encryption.conf`
+
+Uncomment the relevant lines and edit:
+
+`sudo nano /etc/mosquitto/conf.d/iothermostat.conf`
+
+Restart services:
+
+`sudo systemctl restart lighttpd.service mosquitto.service`
 
 `sudo systemctl enable certbot.service ddclient.service`
 
