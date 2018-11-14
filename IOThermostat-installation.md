@@ -108,7 +108,11 @@ sudo chmod 755 -R /srv/http/.well-known/
 
 `sudo systemctl daemon-reload`
 
-`sudo systemctl restart ddclient.service lighttpd.service certbot.service`
+`sudo systemctl restart ddclient.service lighttpd.service`
+
+`sudo systemctl restart certbot.service`
+
+`sudo systemctl status certbot.service`
 
 If certbot.service succeeded, uncomment 
 
@@ -130,7 +134,7 @@ Restart services:
 
 `sudo systemctl restart lighttpd.service mosquitto.service`
 
-`sudo systemctl enable certbot.service ddclient.service`
+`sudo systemctl enable certbot.timer ddclient.service`
 
 
 5. Secure more by enabling fail2ban. Edit files /etc/fail2ban/jail.d/* to match your LAN at the ignoreip entry and to match the port of your sshd setting (default 2222). Increase maxretry to about 10 (otherwise it will trigger to soon). Then start and enable it at boot:
