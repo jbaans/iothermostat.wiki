@@ -82,7 +82,7 @@ and
 `sudo pip install --ignore-installed -U pytz`
 
 
-Then edit domain, username, email and password in:
+3. Edit domain, username, email and password in:
 
 (see https://sourceforge.net/p/ddclient/wiki/protocols/ for dns specific ddclient configurations)
 
@@ -96,7 +96,7 @@ Run
 
 `sudo chmod +x /etc/letsencrypt/renewal-hooks/deploy/deploylighttpd.sh`
 
-3. Make sure ports 80 (http), 443 (https) and 9001 (mqtt) are accessible from the internet (e.g. forwarded on your router). Make .well-known accessible:
+4. Make sure ports 80 (http), 443 (https) and 9001 (mqtt) are accessible from the internet (e.g. forwarded on your router). Make .well-known accessible:
 
 <pre>
 mkdir /srv/http/.well-known
@@ -104,7 +104,7 @@ sudo chown http:http -R /srv/http/.well-known
 sudo chmod 755 -R /srv/http/.well-known/
 </pre>
 
-4. (Re)start and enable services:
+5. (Re)start and enable services:
 
 `sudo systemctl daemon-reload`
 
@@ -114,7 +114,7 @@ sudo chmod 755 -R /srv/http/.well-known/
 
 `sudo systemctl status certbot.service`
 
-If certbot.service succeeded, uncomment 
+6. If certbot.service succeeded, uncomment 
 
 `include "conf.d/encryption.conf"`
 
@@ -126,7 +126,7 @@ Edit domain in:
 
 `sudo nano /etc/lighttpd/conf.d/encryption.conf`
 
-Uncomment the relevant lines and edit:
+Uncomment and edit domain in the relevant lines and edit:
 
 `sudo nano /etc/mosquitto/conf.d/iothermostat.conf`
 
@@ -137,8 +137,14 @@ Restart services:
 `sudo systemctl enable certbot.timer ddclient.service`
 
 
-5. Secure more by enabling fail2ban. Edit files /etc/fail2ban/jail.d/* to match your LAN at the ignoreip entry and to match the port of your sshd setting (default 2222). Increase maxretry to about 10 (otherwise it will trigger to soon). Then start and enable it at boot:
+7. Secure more by enabling fail2ban. Edit files /etc/fail2ban/jail.d/* to match your LAN at the ignoreip entry and to match the port of your sshd setting (default 2212). Increase maxretry to about 10 (otherwise it will trigger to soon). Then start:
 
 `sudo systemctl restart fail2ban.service`
+
+Check if it started:
+
+`sudo journalctl -r -b -u fail2ban`
+
+Enable at boot:
 
 `sudo systemctl enable fail2ban.service`
