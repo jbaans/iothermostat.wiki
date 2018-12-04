@@ -145,10 +145,6 @@ The default root password is root.
 
 `sudo userdel alarm`
 
-`wget https://github.com/jbaans/iothermostat/archive/master.zip`
-
-`unzip master.zip`
-
 17. (Only when using RTL 8188 Wifi dongle) Install rtl8188eu dkms driver from AUR:
 
 `sudo echo "blacklist r8188eu" > /etc/modprobe.d/nokernelwifi.conf`
@@ -199,7 +195,11 @@ Power off the Raspberry Pi A/B:
 
 `ssh iothermostat@10.42.0.1`
 
-21. Configure network for user, copy config_files/home/connectWifi.sh to /home/iothermostat and run:
+21. Configure network for user:
+
+`cd /home/iothermostat`
+
+`wget https://raw.githubusercontent.com/jbaans/iothermostat/master/configuration_files/home/connectWifi.sh`
 
 `chmod +x connectWifi.sh`
 
