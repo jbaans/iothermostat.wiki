@@ -197,8 +197,6 @@ Power off the Raspberry Pi A/B:
 
 21. Configure network for user:
 
-`cd /home/iothermostat`
-
 `wget https://raw.githubusercontent.com/jbaans/iothermostat/master/configuration_files/home/connectWifi.sh`
 
 `chmod +x connectWifi.sh`
