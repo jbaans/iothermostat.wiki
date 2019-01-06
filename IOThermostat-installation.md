@@ -60,8 +60,7 @@ Reconnect but use your port, for example:
 ssh iothermostat@192.168.0.1 -p 2222
 </pre>
 
-2. To enable ssl on mqtt and http: 
-Register with a dynamic DNS service (for example now-dns.com). Install certbot:
+2. At this point you could use VPN to access your IOThermostat machine from somewhere else, assuming its on a private network that has VPN access to it. However, you can also choose to make the IOThermostat machine reachable directly from the internet (note this adds an attack surface to your network). For direct access from the internet go through the following instructions. These allow you to setup fully encrypted communication and harden your system more. First, to enable ssl on mqtt and http, register with a dynamic DNS service (for example now-dns.com). Then install certbot:
 
 `sudo pacman -Syu certbot`
 
@@ -137,7 +136,7 @@ Restart services:
 `sudo systemctl enable certbot.timer ddclient.service`
 
 
-7. Secure more by enabling fail2ban. Edit files /etc/fail2ban/jail.d/* to match your LAN at the ignoreip entry and to match the port of your sshd setting (default 2212). Increase maxretry to about 10 (otherwise it will trigger to soon). Then start:
+7. It's to be expected bots and script kiddies will try probe the open ports to the IOThermostat machine. Detect and block these by enabling fail2ban. Edit files /etc/fail2ban/jail.d/* to match your LAN at the ignoreip entry and to match the port of your sshd setting (default 2212). Increase maxretry to about 10 (otherwise it will trigger to soon for normal usage). Then start:
 
 `sudo systemctl restart fail2ban.service`
 
