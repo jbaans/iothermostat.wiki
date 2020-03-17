@@ -147,3 +147,5 @@ Check if it started:
 Enable at boot:
 
 `sudo systemctl enable fail2ban.service`
+
+8. Enable redirection rules for https/SSL, uncomment the line `include "conf.d/redirect.conf"` in `/etc/lighttpd/lighttpd.conf`. Edit `/etc/lighttpd/conf.d/redirect.conf` to make the ip address entry of "192.168.1\." match your network. Just edit the first three numbers and leave the "\." to indicate any last number.
