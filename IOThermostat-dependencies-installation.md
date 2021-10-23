@@ -16,7 +16,7 @@ The instructions below describe how to install and configure the software IOTher
 `cd ..`
 
 3. Install these packages with python/pip:
-<pre>sudo python -m pip install paho-mqtt apscheduler sqlalchemy</pre>
+<pre>sudo python -m pip install paho-mqtt apscheduler sqlalchemy RPi.bme280</pre>
 
 4. Install files from IOThermostat repository:
 
@@ -41,14 +41,25 @@ The instructions below describe how to install and configure the software IOTher
 Setup Waveshare display:
 
 <pre>
-sudo cp --backup LCD-show/usr/share/X11/xorg.conf.d/99-fbturbo.conf /usr/share/X11/xorg.conf.d/
-sudo chmod 644 /usr/share/X11/xorg.conf.d/99-fbturbo.conf
+cd /home/iothermostat/builds
+git clone https://github.com/goodtft/LCD-show
+cd LCD-show
+sudo chmod +x LCD35-show
+nano LCD35-show
 </pre>
 
-Copy the LCD screen overlay to boot
+comment out this line:
+<pre>#sudo dpkg -i -B ./xserver-xorg-input-evdev_1%3a2.10.6-1+b1_armhf.deb 2> error_output.txt</pre>
 
-<pre> sudo cp LCD-show/waveshare35a-overlay.dtb /boot/overlays </pre>
+Update evdev touch screen package:
 
+<pre>sudo pacman -Sy xf86-input-evdev</pre>
+
+Install the screen drivers:
+
+<pre>sudo ./LCD35-show</pre>
+
+Wait for reboot.
 
 6. Make folder for mosquitto database:
 
@@ -73,7 +84,7 @@ chmod -R -w /home/iothermostat/.cache/midori
 </pre>
 
 9. Start X remotely for calibration:
-Enable the calibrator, remove # in front of `exec xinput_calibrator; exit 1` in .xinitrc:
+Enable the calibrator, remove # in front of the line `exec xinput_calibrator; exit 1` in .xinitrc:
 <pre>
 cd /home/iothermostat
 nano .xinitrc
