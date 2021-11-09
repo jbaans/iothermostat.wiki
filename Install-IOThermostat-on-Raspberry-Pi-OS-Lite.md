@@ -157,6 +157,6 @@ Run `which agetty` and check if `/etc/systemd/system/getty@tty1.service.d/autolo
 
 `sudo systemctl daemon-reload`
 
-`sudo systemctl restart getty@tty1.service`
+`sudo reboot now`
 
-The GUI should now be displayed. If you browse to http:/x.x.x.x/iothermostat, logging in with user 'iothermostat' and the password you set for the GUI, the web interface should also be displayed. You are done setting up.
+The GUI should now be displayed after a while. If you browse to http:/x.x.x.x/iothermostat, logging in with user 'iothermostat' and the password you set for the GUI, the web interface should also be displayed. You are now done with the basic setup. For advanced setup including https and dynamic DNS support, see "Hardening and making internet accessible" in https://github.com/jbaans/iothermostat/wiki/IOThermostat-installation
