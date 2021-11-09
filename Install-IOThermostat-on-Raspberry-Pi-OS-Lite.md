@@ -103,7 +103,7 @@ Note: the command `sudo install-wifi` has to be run after every kernel update to
 
 `sudo useradd -U -r -s /usr/bin/nologin http`
 
-`sudo apt install python3-pip python3-smbus lighttpd php php-cgi nftables fail2ban mosquitto xserver-xorg x11-xserver-utils xserver-xorg-video-fbturbo xinit pwgen rng-tools i2c-tools lm-sensors xinput-calibrator libwebsockets-dev luakit matchbox git`
+`sudo apt install python3-pip python3-smbus lighttpd php php-cgi nftables fail2ban mosquitto xserver-xorg x11-xserver-utils xserver-xorg-video-fbturbo xinit pwgen i2c-tools lm-sensors xinput-calibrator libwebsockets-dev luakit matchbox git`
 
 `sudo python3 -m pip install RPi.GPIO paho-mqtt apscheduler sqlalchemy RPi.bme280`
 
@@ -118,6 +118,8 @@ Note: the command `sudo install-wifi` has to be run after every kernel update to
 `cd iothermostat`
 
 `chmod +x deployIOThermostat.sh`
+
+`./deployIOThermostat.sh`
 
 `sudo chown -R http:http /srv/http`
 
@@ -149,9 +151,12 @@ Note: the command `sudo install-wifi` has to be run after every kernel update to
 
 `sudo ./LCD35-show`
 
+System will automatically reboot. Make sure the display comes up. SSH back into the system.
 
 Run `which agetty` and check if `/etc/systemd/system/getty@tty1.service.d/autologin.conf` is properly configured. If necessary correct autologin.conf.
 
 `sudo systemctl daemon-reload`
 
 `sudo systemctl restart getty@tty1.service`
+
+The GUI should now be displayed. If you browse to http:/x.x.x.x/iothermostat, logging in with user 'iothermostat' and the password you set for the GUI, the web interface should also be displayed. You are done setting up.
