@@ -35,7 +35,7 @@ boot on rpi zero W or rpi 1 with LAN
 
 `sudo useradd -m -s /bin/bash -U -G sudo iothermostat`
 
-`sudo passwd iothermostat <--- default iothermostat2021`
+`sudo passwd iothermostat` <--- default is iothermostat2021
 
 
 ctrl+D, ssh back into system with user iothermostat
@@ -45,8 +45,6 @@ ctrl+D, ssh back into system with user iothermostat
 `sudo timedatectl set-ntp true`
 
 `sudo timedatectl set-timezone Europe/Amsterdam`
-
-`echo "LANG=en_GB.UTF-8" | sudo tee -a /etc/default/locale`
 
 `echo "LC_ALL=en_GB.UTF-8" | sudo tee -a /etc/default/locale`
 
@@ -68,13 +66,17 @@ Configure as follows:
 
 - Advanced - Expand
 
+Finish, reboot. 
+
 4. Update the system:
 
-Exit, reboot. SSH back into the system.
+SSH back into the system.
 
 `sudo apt update; sudo apt full-upgrade`
 
 5. only for installing rtl8188eu wifi chipsets for rpi zero:
+
+Connect USB wifi module, if not already connected.
 
 from https://forums.raspberrypi.com/viewtopic.php?p=462982#p462982:
 
@@ -92,9 +94,9 @@ see if a new wlan came up:
 
 `sudo shutdown now`
 
-put sdcard in rpi zero with rtl8188eu wifi chipset
+put sdcard and USB wifi module back in rpi zero
 
-Note: the command `sudo install-wifi` has to be run after every kernel update to load the right driver! We should probably find am automatic solution for that.
+Note: the command `sudo install-wifi` has to be run after every kernel update to load the right driver! We should probably find an automatic solution for that.
 
 
 6. (re)boot the system. ssh back into system with user iothermostat and install required packages:
