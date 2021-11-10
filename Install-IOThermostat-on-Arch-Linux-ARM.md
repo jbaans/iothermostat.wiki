@@ -152,6 +152,8 @@ The default root password is root.
 
 `su`
 
+`passwd` (for root, default iothermostat2018).
+
 `visudo`
 
 (under root ALL=(ALL) ALL add line, after pressing ‘i’):
