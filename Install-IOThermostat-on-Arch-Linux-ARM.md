@@ -1,4 +1,4 @@
-***** OBSOLETE ******
+***** OBSOLETE INSTRUCTIONS ******
 
 Only use Arch Linux ARM if you plan to install updates about every week. Arch is a rolling distro and will break if you update on a much longer time-scale.
 
