@@ -1,4 +1,4 @@
-# Basic Installation
+# Basic configuration
 
 1. Power up, connect to IOTHERMOSTAT hotspot after about 3 minutes and SSH into the iothermostat machine:
 
@@ -45,7 +45,7 @@ Reconnect on ssh via regular Wifi.
 
 
 
-# Hardening and making internet accessible
+# Hardening and making internet accessible (optional)
 
 1. Change sshd port, edit the number 22 in (both same number): 
 
