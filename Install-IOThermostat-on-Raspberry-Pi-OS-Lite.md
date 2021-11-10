@@ -26,7 +26,7 @@ and paste into it:
 `}`
 
 
-2. only for installing rtl8188eu wifi chipsets for rpi zero:
+2. only for installing the (inferior) rtl8188eu wifi chipsets for rpi zero:
 
 boot on rpi zero W or rpi 1 with LAN
 
