@@ -119,7 +119,7 @@ Note: the command `sudo install-wifi` has to be run after every kernel update to
 
 `chmod +x deployIOThermostat.sh`
 
-`./deployIOThermostat.sh`
+`sudo ./deployIOThermostat.sh`
 
 `sudo chown -R http:http /srv/http`
 
