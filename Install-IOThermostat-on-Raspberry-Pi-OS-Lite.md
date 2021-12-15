@@ -133,8 +133,6 @@ Note: the command `sudo install-wifi` has to be run after every kernel update to
 
 `cd ~`
 
-`sudo mkdir /var/run/mosquitto/ && sudo chown mosquitto: /var/run/mosquitto`
-
 `sudo ./setMQTTpasswd.sh`
 
 `sudo ./setGUIpasswd.sh`
