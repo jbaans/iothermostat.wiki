@@ -76,7 +76,7 @@ SSH back into the system.
 
 5. only for installing rtl8188eu wifi chipsets for rpi zero:
 
-Connect USB wifi module, if not already connected.
+Connect USB wifi module, if not already connected. Reboot. SSH back into system.
 
 from https://forums.raspberrypi.com/viewtopic.php?p=462982#p462982:
 
