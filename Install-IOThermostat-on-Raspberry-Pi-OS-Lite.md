@@ -103,9 +103,9 @@ Note: the command `sudo install-wifi` has to be run after every kernel update to
 
 `sudo useradd -U -r -s /usr/bin/nologin http`
 
-`sudo apt install python3-pip python3-smbus lighttpd php php-cgi nftables fail2ban mosquitto xserver-xorg x11-xserver-utils xserver-xorg-video-fbturbo xinit pwgen i2c-tools lm-sensors xinput-calibrator libwebsockets-dev luakit matchbox git`
+`sudo apt install python3-pip python3-smbus python3-rpi.gpio python3-paho-mqtt python3-apscheduler python3-sqlalchemy lighttpd php php-cgi nftables fail2ban mosquitto xserver-xorg x11-xserver-utils xserver-xorg-video-fbturbo xinit pwgen i2c-tools lm-sensors xinput-calibrator libwebsockets-dev luakit matchbox git`
 
-`sudo python3 -m pip install RPi.GPIO paho-mqtt apscheduler sqlalchemy RPi.bme280`
+`sudo python3 -m pip install RPi.bme280`
 
 7. Get IOThermostat source files and system configuration files and install them:
 
